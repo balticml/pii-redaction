@@ -1,0 +1,8 @@
+# Minutes on a GPU: does the pipeline run end to end. Not a result.
+name: smoke
+model: jhu-clsp/mmBERT-small
+layers: 4
+max_length: 128
+epochs: 1
+limit: 400
+batch_size: 16

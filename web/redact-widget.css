@@ -1,0 +1,31 @@
+/* Styles of everything redact-widget.js creates. They use the page's tokens (--ink, --paper,
+   --sea, --mist, --sans, --mono, ...; web/index.html has the list). */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pr{background:var(--white);border:2px solid var(--ink);padding:24px;display:flex;flex-direction:column;gap:16px}
+.pr [hidden]{display:none}
+.pr-head,.pr-result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pr-eyebrow{font:12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pr-next,.pr-copy{font:inherit;font-size:14px;font-weight:500;padding:6px 12px;border:2px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer}
+.pr-input{font:inherit;font-size:15px;line-height:1.55;padding:12px;border:2px solid var(--ink);background:var(--paper);resize:vertical;width:100%}
+.pr-input:focus-visible{border-color:var(--sea);outline:2px solid var(--sea);outline-offset:0}
+.pr-actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.pr-go{font:inherit;font-weight:500;padding:10px 22px;border:2px solid var(--ink);background:var(--amber);color:var(--ink);cursor:pointer}
+.pr-go:disabled{background:var(--paper);cursor:progress}
+.pr-toggle{font-size:14px;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.pr-toggle input{accent-color:var(--sea);width:16px;height:16px;margin:0}
+.pr-status{margin:0;font:13px/1.5 var(--mono);color:var(--muted);min-height:1.5em}
+.pr-result{display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--ink);padding-top:16px}
+.pr-out{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.85;padding:14px 16px;background:var(--paper);border:1px solid var(--ink)}
+.pr-bar{position:relative;background:transparent;color:inherit;padding:1px 0;transition:background-color .3s ease,color .3s ease}
+.pr-bar.on{background:var(--ink);color:transparent}
+.pr-tag{position:absolute;left:4px;top:50%;transform:translateY(-50%);font:9px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--white);white-space:nowrap;overflow:hidden;max-width:calc(100% - 6px);opacity:0;transition:opacity .3s ease}
+.pr-bar.on .pr-tag{opacity:1}
+.pr-ph{font:13px var(--mono);color:var(--sea);background:var(--tint);padding:2px 4px}
+.pr-found{border-collapse:collapse;font-size:14px;width:100%}
+.pr-found th{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:2px solid var(--ink)}
+.pr-found td{padding:6px 8px;border-bottom:1px solid var(--mist);vertical-align:top}
+.pr-found-text{overflow-wrap:anywhere}
+.pr-found-ph{font-family:var(--mono);font-size:13px;color:var(--sea);white-space:nowrap}
+.pr-debug{margin:0;padding:10px 12px;font:11px/1.45 var(--mono);background:var(--paper);border:1px solid var(--ink);white-space:pre-wrap;max-height:320px;overflow:auto}
+@media (prefers-reduced-motion:reduce){.pr-bar,.pr-tag{transition:none}}
+@media (max-width:480px){.pr{padding:16px}.pr-found th:nth-child(2),.pr-found td:nth-child(2){display:none}}

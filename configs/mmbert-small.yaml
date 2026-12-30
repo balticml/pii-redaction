@@ -1,0 +1,17 @@
+# The shipped recipe: the first 12 of mmBERT-small's 22 layers, BIO tags over words (see
+# tagging.py), windows of 256 tokens that share 16 words, the epoch with the best validation
+# word F1 kept.
+name: mmbert-small
+model: jhu-clsp/mmBERT-small
+layers: 12
+max_length: 256
+overlap: 16
+epochs: 3
+learning_rate: 5.0e-5
+batch_size: 32
+eval_batch_size: 64
+warmup_ratio: 0.06
+weight_decay: 0.01
+dropout: 0.1
+bf16: true
+seed: 42
